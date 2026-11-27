@@ -1,0 +1,1004 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Rankings | GAMEPULSE · Vice City Edition</title>
+    <link rel="icon" href="assets/favicon.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <!-- ÜST MENÜ: bağlantılar gerçek HTML listesidir. Görünümü CSS yönetir. -->
+    <header class="site-header">
+      <nav class="container navigation" aria-label="Main navigation">
+        <a class="brand" href="index.html" aria-label="GAMEPULSE - Vice City Edition">
+          <img
+            class="brand-logo"
+            src="assets/neon-logo.svg"
+            alt="GAMEPULSE - Vice City Edition"
+            width="220"
+            height="50"
+          />
+        </a>
+        <ul class="nav-list">
+          <li><a href="index.html" data-en="Games" data-tr="Oyunlar">Games</a></li>
+          <li>
+            <a href="detail.html" data-en="Game details" data-tr="Oyun detayları">Game details</a>
+          </li>
+          <li>
+            <a href="review.html" data-en="Write a review" data-tr="Yorum yaz">Write a review</a>
+          </li>
+          <li>
+            <a
+              href="rankings.html"
+              aria-current="page"
+              data-en="Rankings"
+              data-tr="Puan sıralaması"
+            >
+              Rankings
+            </a>
+          </li>
+          <li><a href="detail.html?game=gta-vi">Grand Theft Auto VI</a></li>
+        </ul>
+        <div class="preferences">
+          <a class="button" href="review.html" data-en="Write a review" data-tr="Yorum yaz">
+            Write a review
+          </a>
+          <button id="theme" type="button" data-en="Light / Dark" data-tr="Açık / Koyu">
+            Light / Dark
+          </button>
+          <button type="button" id="language" aria-label="Change language / Dili değiştir">
+            TR
+          </button>
+        </div>
+      </nav>
+    </header>
+    <!-- ANA İÇERİK: JavaScript kapalı olsa da bu bölüm görünür. -->
+    <main class="container">
+      <header class="page-heading">
+        <h1 data-en="Score rankings" data-tr="Puan sıralaması">Score rankings</h1>
+        <p
+          data-en="Click a column heading to sort."
+          data-tr="Sıralamak için sütun başlığına tıkla."
+        >
+          Click a column heading to sort.
+        </p>
+      </header>
+      <form class="filters" id="filters" role="search">
+        <label for="search" data-en="Search games" data-tr="Oyun ara">Search games</label>
+        <input id="search" type="search" name="search" />
+        <label for="genre" data-en="Genre" data-tr="Tür">Genre</label>
+        <select id="genre" name="genre">
+          <option value="" data-en="All genres" data-tr="Tüm türler">All genres</option>
+          <option value="RPG" data-en="RPG" data-tr="RPG">RPG</option>
+          <option value="Aksiyon" data-en="Action" data-tr="Aksiyon">Action</option>
+          <option value="Bağımsız" data-en="Bağımsız" data-tr="Bağımsız">Bağımsız</option>
+          <option value="Simülasyon" data-en="Simulation" data-tr="Simülasyon">Simulation</option>
+          <option value="Yarış" data-en="Racing" data-tr="Yarış">Racing</option>
+          <option value="FPS" data-en="FPS" data-tr="FPS">FPS</option>
+          <option value="Korku" data-en="Horror" data-tr="Korku">Horror</option>
+          <option value="Bulmaca" data-en="Bulmaca" data-tr="Bulmaca">Bulmaca</option>
+          <option value="Macera" data-en="Adventure" data-tr="Macera">Adventure</option>
+          <option value="Strateji" data-en="Strategy" data-tr="Strateji">Strategy</option>
+          <option value="Spor" data-en="Sports" data-tr="Spor">Sports</option>
+          <option value="Dövüş" data-en="Fighting" data-tr="Dövüş">Fighting</option>
+        </select>
+      </form>
+      <p id="result-count" role="status"></p>
+      <!-- GERÇEK HTML TABLOSU: caption, thead, tbody, tr, th ve td. -->
+      <div class="table-scroll">
+        <table>
+          <caption>
+            <span data-en="Sample game scores out of 10" data-tr="10 üzerinden örnek oyun puanları">
+              Sample game scores out of 10
+            </span>
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col" aria-sort="none">
+                <button type="button" data-sort="name" data-en="Game" data-tr="Oyun">Game</button>
+              </th>
+              <th scope="col"><span data-en="Genre" data-tr="Tür">Genre</span></th>
+              <th scope="col" aria-sort="none">
+                <button type="button" data-sort="year" data-en="Year" data-tr="Yıl">Year</button>
+              </th>
+              <th scope="col" aria-sort="none">
+                <button type="button" data-sort="score" data-en="Editor" data-tr="Editör">
+                  Editor
+                </button>
+              </th>
+              <th scope="col" aria-sort="none">
+                <button type="button" data-sort="user" data-en="Players" data-tr="Oyuncular">
+                  Players
+                </button>
+              </th>
+            </tr>
+          </thead>
+          <tbody id="ranking-list">
+            <tr
+              data-name="grand theft auto vi"
+              data-genre="Aksiyon"
+              data-score="9.8"
+              data-year="2026"
+              data-game="gta-vi"
+              data-user="9.6"
+            >
+              <td class="rank">1</td>
+              <th scope="row"><a href="detail.html?game=gta-vi">Grand Theft Auto VI</a></th>
+              <td><span data-en="Action" data-tr="Aksiyon">Action</span></td>
+              <td>2026</td>
+              <td><span class="score">9.8</span></td>
+              <td class="user-score">9.6</td>
+            </tr>
+            <tr
+              data-name="baldur’s gate 3"
+              data-genre="RPG"
+              data-score="9.8"
+              data-year="2023"
+              data-game="baldurs-gate-3"
+              data-user="9.5"
+            >
+              <td class="rank">2</td>
+              <th scope="row"><a href="detail.html?game=baldurs-gate-3">Baldur’s Gate 3</a></th>
+              <td><span data-en="RPG" data-tr="RPG">RPG</span></td>
+              <td>2023</td>
+              <td><span class="score">9.8</span></td>
+              <td class="user-score">9.5</td>
+            </tr>
+            <tr
+              data-name="elden ring"
+              data-genre="RPG"
+              data-score="9.7"
+              data-year="2022"
+              data-game="elden-ring"
+              data-user="9.4"
+            >
+              <td class="rank">3</td>
+              <th scope="row"><a href="detail.html?game=elden-ring">Elden Ring</a></th>
+              <td><span data-en="RPG" data-tr="RPG">RPG</span></td>
+              <td>2022</td>
+              <td><span class="score">9.7</span></td>
+              <td class="user-score">9.4</td>
+            </tr>
+            <tr
+              data-name="red dead redemption 2"
+              data-genre="Aksiyon"
+              data-score="9.6"
+              data-year="2018"
+              data-game="red-dead-redemption-2"
+              data-user="9.3"
+            >
+              <td class="rank">4</td>
+              <th scope="row">
+                <a href="detail.html?game=red-dead-redemption-2">Red Dead Redemption 2</a>
+              </th>
+              <td><span data-en="Action" data-tr="Aksiyon">Action</span></td>
+              <td>2018</td>
+              <td><span class="score">9.6</span></td>
+              <td class="user-score">9.3</td>
+            </tr>
+            <tr
+              data-name="half-life 2"
+              data-genre="FPS"
+              data-score="9.6"
+              data-year="2004"
+              data-game="half-life-2"
+              data-user="9.3"
+            >
+              <td class="rank">5</td>
+              <th scope="row"><a href="detail.html?game=half-life-2">Half-Life 2</a></th>
+              <td><span data-en="FPS" data-tr="FPS">FPS</span></td>
+              <td>2004</td>
+              <td><span class="score">9.6</span></td>
+              <td class="user-score">9.3</td>
+            </tr>
+            <tr
+              data-name="god of war"
+              data-genre="Aksiyon"
+              data-score="9.5"
+              data-year="2018"
+              data-game="god-of-war"
+              data-user="9.2"
+            >
+              <td class="rank">6</td>
+              <th scope="row"><a href="detail.html?game=god-of-war">God of War</a></th>
+              <td><span data-en="Action" data-tr="Aksiyon">Action</span></td>
+              <td>2018</td>
+              <td><span class="score">9.5</span></td>
+              <td class="user-score">9.2</td>
+            </tr>
+            <tr
+              data-name="the witcher 3"
+              data-genre="RPG"
+              data-score="9.5"
+              data-year="2015"
+              data-game="the-witcher-3"
+              data-user="9.2"
+            >
+              <td class="rank">7</td>
+              <th scope="row"><a href="detail.html?game=the-witcher-3">The Witcher 3</a></th>
+              <td><span data-en="RPG" data-tr="RPG">RPG</span></td>
+              <td>2015</td>
+              <td><span class="score">9.5</span></td>
+              <td class="user-score">9.2</td>
+            </tr>
+            <tr
+              data-name="hades"
+              data-genre="Bağımsız"
+              data-score="9.4"
+              data-year="2020"
+              data-game="hades"
+              data-user="9.1"
+            >
+              <td class="rank">8</td>
+              <th scope="row"><a href="detail.html?game=hades">Hades</a></th>
+              <td><span data-en="Bağımsız" data-tr="Bağımsız">Bağımsız</span></td>
+              <td>2020</td>
+              <td><span class="score">9.4</span></td>
+              <td class="user-score">9.1</td>
+            </tr>
+            <tr
+              data-name="portal 2"
+              data-genre="Bulmaca"
+              data-score="9.4"
+              data-year="2011"
+              data-game="portal-2"
+              data-user="9.1"
+            >
+              <td class="rank">9</td>
+              <th scope="row"><a href="detail.html?game=portal-2">Portal 2</a></th>
+              <td><span data-en="Bulmaca" data-tr="Bulmaca">Bulmaca</span></td>
+              <td>2011</td>
+              <td><span class="score">9.4</span></td>
+              <td class="user-score">9.1</td>
+            </tr>
+            <tr
+              data-name="outer wilds"
+              data-genre="Macera"
+              data-score="9.4"
+              data-year="2019"
+              data-game="outer-wilds"
+              data-user="9.1"
+            >
+              <td class="rank">10</td>
+              <th scope="row"><a href="detail.html?game=outer-wilds">Outer Wilds</a></th>
+              <td><span data-en="Adventure" data-tr="Macera">Adventure</span></td>
+              <td>2019</td>
+              <td><span class="score">9.4</span></td>
+              <td class="user-score">9.1</td>
+            </tr>
+            <tr
+              data-name="grand theft auto: san andreas"
+              data-genre="Aksiyon"
+              data-score="9.4"
+              data-year="2004"
+              data-game="gta-san-andreas"
+              data-user="9.1"
+            >
+              <td class="rank">11</td>
+              <th scope="row">
+                <a href="detail.html?game=gta-san-andreas">Grand Theft Auto: San Andreas</a>
+              </th>
+              <td><span data-en="Action" data-tr="Aksiyon">Action</span></td>
+              <td>2004</td>
+              <td><span class="score">9.4</span></td>
+              <td class="user-score">9.1</td>
+            </tr>
+            <tr
+              data-name="clair obscur: expedition 33"
+              data-genre="RPG"
+              data-score="9.4"
+              data-year="2025"
+              data-game="clair-obscur-expedition-33"
+              data-user="9.1"
+            >
+              <td class="rank">12</td>
+              <th scope="row">
+                <a href="detail.html?game=clair-obscur-expedition-33">
+                  Clair Obscur: Expedition 33
+                </a>
+              </th>
+              <td><span data-en="RPG" data-tr="RPG">RPG</span></td>
+              <td>2025</td>
+              <td><span class="score">9.4</span></td>
+              <td class="user-score">9.1</td>
+            </tr>
+            <tr
+              data-name="hollow knight"
+              data-genre="Bağımsız"
+              data-score="9.3"
+              data-year="2017"
+              data-game="hollow-knight"
+              data-user="9"
+            >
+              <td class="rank">13</td>
+              <th scope="row"><a href="detail.html?game=hollow-knight">Hollow Knight</a></th>
+              <td><span data-en="Bağımsız" data-tr="Bağımsız">Bağımsız</span></td>
+              <td>2017</td>
+              <td><span class="score">9.3</span></td>
+              <td class="user-score">9.0</td>
+            </tr>
+            <tr
+              data-name="disco elysium"
+              data-genre="RPG"
+              data-score="9.3"
+              data-year="2019"
+              data-game="disco-elysium"
+              data-user="9"
+            >
+              <td class="rank">14</td>
+              <th scope="row"><a href="detail.html?game=disco-elysium">Disco Elysium</a></th>
+              <td><span data-en="RPG" data-tr="RPG">RPG</span></td>
+              <td>2019</td>
+              <td><span class="score">9.3</span></td>
+              <td class="user-score">9.0</td>
+            </tr>
+            <tr
+              data-name="half-life"
+              data-genre="FPS"
+              data-score="9.3"
+              data-year="1998"
+              data-game="half-life"
+              data-user="9"
+            >
+              <td class="rank">15</td>
+              <th scope="row"><a href="detail.html?game=half-life">Half-Life</a></th>
+              <td><span data-en="FPS" data-tr="FPS">FPS</span></td>
+              <td>1998</td>
+              <td><span class="score">9.3</span></td>
+              <td class="user-score">9.0</td>
+            </tr>
+            <tr
+              data-name="grand theft auto v"
+              data-genre="Aksiyon"
+              data-score="9.3"
+              data-year="2013"
+              data-game="gta-v"
+              data-user="9"
+            >
+              <td class="rank">16</td>
+              <th scope="row"><a href="detail.html?game=gta-v">Grand Theft Auto V</a></th>
+              <td><span data-en="Action" data-tr="Aksiyon">Action</span></td>
+              <td>2013</td>
+              <td><span class="score">9.3</span></td>
+              <td class="user-score">9.0</td>
+            </tr>
+            <tr
+              data-name="bioshock"
+              data-genre="FPS"
+              data-score="9.3"
+              data-year="2007"
+              data-game="bioshock"
+              data-user="9"
+            >
+              <td class="rank">17</td>
+              <th scope="row"><a href="detail.html?game=bioshock">BioShock</a></th>
+              <td><span data-en="FPS" data-tr="FPS">FPS</span></td>
+              <td>2007</td>
+              <td><span class="score">9.3</span></td>
+              <td class="user-score">9.0</td>
+            </tr>
+            <tr
+              data-name="split fiction"
+              data-genre="Macera"
+              data-score="9.3"
+              data-year="2025"
+              data-game="split-fiction"
+              data-user="9"
+            >
+              <td class="rank">18</td>
+              <th scope="row"><a href="detail.html?game=split-fiction">Split Fiction</a></th>
+              <td><span data-en="Adventure" data-tr="Macera">Adventure</span></td>
+              <td>2025</td>
+              <td><span class="score">9.3</span></td>
+              <td class="user-score">9.0</td>
+            </tr>
+            <tr
+              data-name="hades ii"
+              data-genre="Bağımsız"
+              data-score="9.3"
+              data-year="2025"
+              data-game="hades-ii"
+              data-user="9"
+            >
+              <td class="rank">19</td>
+              <th scope="row"><a href="detail.html?game=hades-ii">Hades II</a></th>
+              <td><span data-en="Bağımsız" data-tr="Bağımsız">Bağımsız</span></td>
+              <td>2025</td>
+              <td><span class="score">9.3</span></td>
+              <td class="user-score">9.0</td>
+            </tr>
+            <tr
+              data-name="sekiro: shadows die twice"
+              data-genre="Aksiyon"
+              data-score="9.2"
+              data-year="2019"
+              data-game="sekiro"
+              data-user="8.9"
+            >
+              <td class="rank">20</td>
+              <th scope="row"><a href="detail.html?game=sekiro">Sekiro: Shadows Die Twice</a></th>
+              <td><span data-en="Action" data-tr="Aksiyon">Action</span></td>
+              <td>2019</td>
+              <td><span class="score">9.2</span></td>
+              <td class="user-score">8.9</td>
+            </tr>
+            <tr
+              data-name="resident evil 4"
+              data-genre="Korku"
+              data-score="9.2"
+              data-year="2023"
+              data-game="resident-evil-4"
+              data-user="8.9"
+            >
+              <td class="rank">21</td>
+              <th scope="row"><a href="detail.html?game=resident-evil-4">Resident Evil 4</a></th>
+              <td><span data-en="Horror" data-tr="Korku">Horror</span></td>
+              <td>2023</td>
+              <td><span class="score">9.2</span></td>
+              <td class="user-score">8.9</td>
+            </tr>
+            <tr
+              data-name="celeste"
+              data-genre="Bağımsız"
+              data-score="9.2"
+              data-year="2018"
+              data-game="celeste"
+              data-user="8.9"
+            >
+              <td class="rank">22</td>
+              <th scope="row"><a href="detail.html?game=celeste">Celeste</a></th>
+              <td><span data-en="Bağımsız" data-tr="Bağımsız">Bağımsız</span></td>
+              <td>2018</td>
+              <td><span class="score">9.2</span></td>
+              <td class="user-score">8.9</td>
+            </tr>
+            <tr
+              data-name="grand theft auto iv"
+              data-genre="Aksiyon"
+              data-score="9.2"
+              data-year="2008"
+              data-game="gta-iv"
+              data-user="8.9"
+            >
+              <td class="rank">23</td>
+              <th scope="row"><a href="detail.html?game=gta-iv">Grand Theft Auto IV</a></th>
+              <td><span data-en="Action" data-tr="Aksiyon">Action</span></td>
+              <td>2008</td>
+              <td><span class="score">9.2</span></td>
+              <td class="user-score">8.9</td>
+            </tr>
+            <tr
+              data-name="fallout: new vegas"
+              data-genre="RPG"
+              data-score="9.2"
+              data-year="2010"
+              data-game="fallout-new-vegas"
+              data-user="8.9"
+            >
+              <td class="rank">24</td>
+              <th scope="row">
+                <a href="detail.html?game=fallout-new-vegas">Fallout: New Vegas</a>
+              </th>
+              <td><span data-en="RPG" data-tr="RPG">RPG</span></td>
+              <td>2010</td>
+              <td><span class="score">9.2</span></td>
+              <td class="user-score">8.9</td>
+            </tr>
+            <tr
+              data-name="metaphor: refantazio"
+              data-genre="RPG"
+              data-score="9.2"
+              data-year="2024"
+              data-game="metaphor-refantazio"
+              data-user="8.9"
+            >
+              <td class="rank">25</td>
+              <th scope="row">
+                <a href="detail.html?game=metaphor-refantazio">Metaphor: ReFantazio</a>
+              </th>
+              <td><span data-en="RPG" data-tr="RPG">RPG</span></td>
+              <td>2024</td>
+              <td><span class="score">9.2</span></td>
+              <td class="user-score">8.9</td>
+            </tr>
+            <tr
+              data-name="stardew valley"
+              data-genre="Simülasyon"
+              data-score="9.1"
+              data-year="2016"
+              data-game="stardew-valley"
+              data-user="8.8"
+            >
+              <td class="rank">26</td>
+              <th scope="row"><a href="detail.html?game=stardew-valley">Stardew Valley</a></th>
+              <td><span data-en="Simulation" data-tr="Simülasyon">Simulation</span></td>
+              <td>2016</td>
+              <td><span class="score">9.1</span></td>
+              <td class="user-score">8.8</td>
+            </tr>
+            <tr
+              data-name="doom eternal"
+              data-genre="FPS"
+              data-score="9.1"
+              data-year="2020"
+              data-game="doom-eternal"
+              data-user="8.8"
+            >
+              <td class="rank">27</td>
+              <th scope="row"><a href="detail.html?game=doom-eternal">DOOM Eternal</a></th>
+              <td><span data-en="FPS" data-tr="FPS">FPS</span></td>
+              <td>2020</td>
+              <td><span class="score">9.1</span></td>
+              <td class="user-score">8.8</td>
+            </tr>
+            <tr
+              data-name="grand theft auto: vice city"
+              data-genre="Aksiyon"
+              data-score="9.1"
+              data-year="2002"
+              data-game="gta-vice-city"
+              data-user="8.8"
+            >
+              <td class="rank">28</td>
+              <th scope="row">
+                <a href="detail.html?game=gta-vice-city">Grand Theft Auto: Vice City</a>
+              </th>
+              <td><span data-en="Action" data-tr="Aksiyon">Action</span></td>
+              <td>2002</td>
+              <td><span class="score">9.1</span></td>
+              <td class="user-score">8.8</td>
+            </tr>
+            <tr
+              data-name="the elder scrolls v: skyrim"
+              data-genre="RPG"
+              data-score="9.1"
+              data-year="2011"
+              data-game="skyrim"
+              data-user="8.8"
+            >
+              <td class="rank">29</td>
+              <th scope="row"><a href="detail.html?game=skyrim">The Elder Scrolls V: Skyrim</a></th>
+              <td><span data-en="RPG" data-tr="RPG">RPG</span></td>
+              <td>2011</td>
+              <td><span class="score">9.1</span></td>
+              <td class="user-score">8.8</td>
+            </tr>
+            <tr
+              data-name="street fighter 6"
+              data-genre="Dövüş"
+              data-score="9.1"
+              data-year="2023"
+              data-game="street-fighter-6"
+              data-user="8.8"
+            >
+              <td class="rank">30</td>
+              <th scope="row"><a href="detail.html?game=street-fighter-6">Street Fighter 6</a></th>
+              <td><span data-en="Fighting" data-tr="Dövüş">Fighting</span></td>
+              <td>2023</td>
+              <td><span class="score">9.1</span></td>
+              <td class="user-score">8.8</td>
+            </tr>
+            <tr
+              data-name="balatro"
+              data-genre="Bağımsız"
+              data-score="9.1"
+              data-year="2024"
+              data-game="balatro"
+              data-user="8.8"
+            >
+              <td class="rank">31</td>
+              <th scope="row"><a href="detail.html?game=balatro">Balatro</a></th>
+              <td><span data-en="Bağımsız" data-tr="Bağımsız">Bağımsız</span></td>
+              <td>2024</td>
+              <td><span class="score">9.1</span></td>
+              <td class="user-score">8.8</td>
+            </tr>
+            <tr
+              data-name="kingdom come: deliverance ii"
+              data-genre="RPG"
+              data-score="9.1"
+              data-year="2025"
+              data-game="kingdom-come-deliverance-ii"
+              data-user="8.8"
+            >
+              <td class="rank">32</td>
+              <th scope="row">
+                <a href="detail.html?game=kingdom-come-deliverance-ii">
+                  Kingdom Come: Deliverance II
+                </a>
+              </th>
+              <td><span data-en="RPG" data-tr="RPG">RPG</span></td>
+              <td>2025</td>
+              <td><span class="score">9.1</span></td>
+              <td class="user-score">8.8</td>
+            </tr>
+            <tr
+              data-name="forza horizon 5"
+              data-genre="Yarış"
+              data-score="9"
+              data-year="2021"
+              data-game="forza-horizon-5"
+              data-user="8.7"
+            >
+              <td class="rank">33</td>
+              <th scope="row"><a href="detail.html?game=forza-horizon-5">Forza Horizon 5</a></th>
+              <td><span data-en="Racing" data-tr="Yarış">Racing</span></td>
+              <td>2021</td>
+              <td><span class="score">9.0</span></td>
+              <td class="user-score">8.7</td>
+            </tr>
+            <tr
+              data-name="it takes two"
+              data-genre="Macera"
+              data-score="9"
+              data-year="2021"
+              data-game="it-takes-two"
+              data-user="8.7"
+            >
+              <td class="rank">34</td>
+              <th scope="row"><a href="detail.html?game=it-takes-two">It Takes Two</a></th>
+              <td><span data-en="Adventure" data-tr="Macera">Adventure</span></td>
+              <td>2021</td>
+              <td><span class="score">9.0</span></td>
+              <td class="user-score">8.7</td>
+            </tr>
+            <tr
+              data-name="terraria"
+              data-genre="Bağımsız"
+              data-score="9"
+              data-year="2011"
+              data-game="terraria"
+              data-user="8.7"
+            >
+              <td class="rank">35</td>
+              <th scope="row"><a href="detail.html?game=terraria">Terraria</a></th>
+              <td><span data-en="Bağımsız" data-tr="Bağımsız">Bağımsız</span></td>
+              <td>2011</td>
+              <td><span class="score">9.0</span></td>
+              <td class="user-score">8.7</td>
+            </tr>
+            <tr
+              data-name="doom (1993)"
+              data-genre="FPS"
+              data-score="9"
+              data-year="1993"
+              data-game="doom-1993"
+              data-user="8.7"
+            >
+              <td class="rank">36</td>
+              <th scope="row"><a href="detail.html?game=doom-1993">DOOM (1993)</a></th>
+              <td><span data-en="FPS" data-tr="FPS">FPS</span></td>
+              <td>1993</td>
+              <td><span class="score">9.0</span></td>
+              <td class="user-score">8.7</td>
+            </tr>
+            <tr
+              data-name="the elder scrolls iii: morrowind"
+              data-genre="RPG"
+              data-score="9"
+              data-year="2002"
+              data-game="morrowind"
+              data-user="8.7"
+            >
+              <td class="rank">37</td>
+              <th scope="row">
+                <a href="detail.html?game=morrowind">The Elder Scrolls III: Morrowind</a>
+              </th>
+              <td><span data-en="RPG" data-tr="RPG">RPG</span></td>
+              <td>2002</td>
+              <td><span class="score">9.0</span></td>
+              <td class="user-score">8.7</td>
+            </tr>
+            <tr
+              data-name="age of empires ii: definitive edition"
+              data-genre="Strateji"
+              data-score="9"
+              data-year="2019"
+              data-game="age-of-empires-ii-de"
+              data-user="8.7"
+            >
+              <td class="rank">38</td>
+              <th scope="row">
+                <a href="detail.html?game=age-of-empires-ii-de">
+                  Age of Empires II: Definitive Edition
+                </a>
+              </th>
+              <td><span data-en="Strategy" data-tr="Strateji">Strategy</span></td>
+              <td>2019</td>
+              <td><span class="score">9.0</span></td>
+              <td class="user-score">8.7</td>
+            </tr>
+            <tr
+              data-name="tekken 8"
+              data-genre="Dövüş"
+              data-score="9"
+              data-year="2024"
+              data-game="tekken-8"
+              data-user="8.7"
+            >
+              <td class="rank">39</td>
+              <th scope="row"><a href="detail.html?game=tekken-8">TEKKEN 8</a></th>
+              <td><span data-en="Fighting" data-tr="Dövüş">Fighting</span></td>
+              <td>2024</td>
+              <td><span class="score">9.0</span></td>
+              <td class="user-score">8.7</td>
+            </tr>
+            <tr
+              data-name="black myth: wukong"
+              data-genre="Aksiyon"
+              data-score="9"
+              data-year="2024"
+              data-game="black-myth-wukong"
+              data-user="8.7"
+            >
+              <td class="rank">40</td>
+              <th scope="row">
+                <a href="detail.html?game=black-myth-wukong">Black Myth: Wukong</a>
+              </th>
+              <td><span data-en="Action" data-tr="Aksiyon">Action</span></td>
+              <td>2024</td>
+              <td><span class="score">9.0</span></td>
+              <td class="user-score">8.7</td>
+            </tr>
+            <tr
+              data-name="silent hill 2"
+              data-genre="Korku"
+              data-score="9"
+              data-year="2024"
+              data-game="silent-hill-2"
+              data-user="8.7"
+            >
+              <td class="rank">41</td>
+              <th scope="row"><a href="detail.html?game=silent-hill-2">SILENT HILL 2</a></th>
+              <td><span data-en="Horror" data-tr="Korku">Horror</span></td>
+              <td>2024</td>
+              <td><span class="score">9.0</span></td>
+              <td class="user-score">8.7</td>
+            </tr>
+            <tr
+              data-name="cyberpunk 2077"
+              data-genre="RPG"
+              data-score="8.9"
+              data-year="2020"
+              data-game="cyberpunk-2077"
+              data-user="8.6"
+            >
+              <td class="rank">42</td>
+              <th scope="row"><a href="detail.html?game=cyberpunk-2077">Cyberpunk 2077</a></th>
+              <td><span data-en="RPG" data-tr="RPG">RPG</span></td>
+              <td>2020</td>
+              <td><span class="score">8.9</span></td>
+              <td class="user-score">8.6</td>
+            </tr>
+            <tr
+              data-name="counter-strike 1.6"
+              data-genre="FPS"
+              data-score="8.9"
+              data-year="2000"
+              data-game="counter-strike"
+              data-user="8.6"
+            >
+              <td class="rank">43</td>
+              <th scope="row"><a href="detail.html?game=counter-strike">Counter-Strike 1.6</a></th>
+              <td><span data-en="FPS" data-tr="FPS">FPS</span></td>
+              <td>2000</td>
+              <td><span class="score">8.9</span></td>
+              <td class="user-score">8.6</td>
+            </tr>
+            <tr
+              data-name="sid meier’s civilization vi"
+              data-genre="Strateji"
+              data-score="8.9"
+              data-year="2016"
+              data-game="civilization-vi"
+              data-user="8.6"
+            >
+              <td class="rank">44</td>
+              <th scope="row">
+                <a href="detail.html?game=civilization-vi">Sid Meier’s Civilization VI</a>
+              </th>
+              <td><span data-en="Strategy" data-tr="Strateji">Strategy</span></td>
+              <td>2016</td>
+              <td><span class="score">8.9</span></td>
+              <td class="user-score">8.6</td>
+            </tr>
+            <tr
+              data-name="rocket league"
+              data-genre="Spor"
+              data-score="8.9"
+              data-year="2015"
+              data-game="rocket-league"
+              data-user="8.6"
+            >
+              <td class="rank">45</td>
+              <th scope="row"><a href="detail.html?game=rocket-league">Rocket League</a></th>
+              <td><span data-en="Sports" data-tr="Spor">Sports</span></td>
+              <td>2015</td>
+              <td><span class="score">8.9</span></td>
+              <td class="user-score">8.6</td>
+            </tr>
+            <tr
+              data-name="control"
+              data-genre="Aksiyon"
+              data-score="8.8"
+              data-year="2019"
+              data-game="control"
+              data-user="8.5"
+            >
+              <td class="rank">46</td>
+              <th scope="row"><a href="detail.html?game=control">Control</a></th>
+              <td><span data-en="Action" data-tr="Aksiyon">Action</span></td>
+              <td>2019</td>
+              <td><span class="score">8.8</span></td>
+              <td class="user-score">8.5</td>
+            </tr>
+            <tr
+              data-name="helldivers 2"
+              data-genre="Aksiyon"
+              data-score="8.8"
+              data-year="2024"
+              data-game="helldivers-2"
+              data-user="8.5"
+            >
+              <td class="rank">47</td>
+              <th scope="row"><a href="detail.html?game=helldivers-2">HELLDIVERS 2</a></th>
+              <td><span data-en="Action" data-tr="Aksiyon">Action</span></td>
+              <td>2024</td>
+              <td><span class="score">8.8</span></td>
+              <td class="user-score">8.5</td>
+            </tr>
+            <tr
+              data-name="death stranding"
+              data-genre="Macera"
+              data-score="8.7"
+              data-year="2019"
+              data-game="death-stranding"
+              data-user="8.4"
+            >
+              <td class="rank">48</td>
+              <th scope="row"><a href="detail.html?game=death-stranding">Death Stranding</a></th>
+              <td><span data-en="Adventure" data-tr="Macera">Adventure</span></td>
+              <td>2019</td>
+              <td><span class="score">8.7</span></td>
+              <td class="user-score">8.4</td>
+            </tr>
+            <tr
+              data-name="euro truck simulator 2"
+              data-genre="Simülasyon"
+              data-score="8.7"
+              data-year="2012"
+              data-game="euro-truck-simulator-2"
+              data-user="8.4"
+            >
+              <td class="rank">49</td>
+              <th scope="row">
+                <a href="detail.html?game=euro-truck-simulator-2">Euro Truck Simulator 2</a>
+              </th>
+              <td><span data-en="Simulation" data-tr="Simülasyon">Simulation</span></td>
+              <td>2012</td>
+              <td><span class="score">8.7</span></td>
+              <td class="user-score">8.4</td>
+            </tr>
+            <tr
+              data-name="warhammer 40,000: space marine 2"
+              data-genre="Aksiyon"
+              data-score="8.7"
+              data-year="2024"
+              data-game="space-marine-2"
+              data-user="8.4"
+            >
+              <td class="rank">50</td>
+              <th scope="row">
+                <a href="detail.html?game=space-marine-2">Warhammer 40,000: Space Marine 2</a>
+              </th>
+              <td><span data-en="Action" data-tr="Aksiyon">Action</span></td>
+              <td>2024</td>
+              <td><span class="score">8.7</span></td>
+              <td class="user-score">8.4</td>
+            </tr>
+            <tr
+              data-name="age of empires iv"
+              data-genre="Strateji"
+              data-score="8.6"
+              data-year="2021"
+              data-game="age-of-empires-iv"
+              data-user="8.3"
+            >
+              <td class="rank">51</td>
+              <th scope="row">
+                <a href="detail.html?game=age-of-empires-iv">Age of Empires IV</a>
+              </th>
+              <td><span data-en="Strategy" data-tr="Strateji">Strategy</span></td>
+              <td>2021</td>
+              <td><span class="score">8.6</span></td>
+              <td class="user-score">8.3</td>
+            </tr>
+            <tr
+              data-name="stray"
+              data-genre="Macera"
+              data-score="8.6"
+              data-year="2022"
+              data-game="stray"
+              data-user="8.3"
+            >
+              <td class="rank">52</td>
+              <th scope="row"><a href="detail.html?game=stray">Stray</a></th>
+              <td><span data-en="Adventure" data-tr="Macera">Adventure</span></td>
+              <td>2022</td>
+              <td><span class="score">8.6</span></td>
+              <td class="user-score">8.3</td>
+            </tr>
+            <tr
+              data-name="no man’s sky"
+              data-genre="Macera"
+              data-score="8.5"
+              data-year="2016"
+              data-game="no-mans-sky"
+              data-user="8.2"
+            >
+              <td class="rank">53</td>
+              <th scope="row"><a href="detail.html?game=no-mans-sky">No Man’s Sky</a></th>
+              <td><span data-en="Adventure" data-tr="Macera">Adventure</span></td>
+              <td>2016</td>
+              <td><span class="score">8.5</span></td>
+              <td class="user-score">8.2</td>
+            </tr>
+            <tr
+              data-name="the sims 4"
+              data-genre="Simülasyon"
+              data-score="8.2"
+              data-year="2014"
+              data-game="the-sims-4"
+              data-user="7.9"
+            >
+              <td class="rank">54</td>
+              <th scope="row"><a href="detail.html?game=the-sims-4">The Sims 4</a></th>
+              <td><span data-en="Simulation" data-tr="Simülasyon">Simulation</span></td>
+              <td>2014</td>
+              <td><span class="score">8.2</span></td>
+              <td class="user-score">7.9</td>
+            </tr>
+            <tr
+              data-name="ea sports fc 25"
+              data-genre="Spor"
+              data-score="8"
+              data-year="2024"
+              data-game="ea-sports-fc-25"
+              data-user="7.7"
+            >
+              <td class="rank">55</td>
+              <th scope="row"><a href="detail.html?game=ea-sports-fc-25">EA SPORTS FC 25</a></th>
+              <td><span data-en="Sports" data-tr="Spor">Sports</span></td>
+              <td>2024</td>
+              <td><span class="score">8.0</span></td>
+              <td class="user-score">7.7</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+    <!-- ALT BİLGİ -->
+    <footer class="site-footer">
+      <div class="container">
+        <a class="brand" href="index.html" aria-label="GAMEPULSE - Vice City Edition">
+          <img
+            class="brand-logo"
+            src="assets/neon-logo.svg"
+            alt="GAMEPULSE - Vice City Edition"
+            width="220"
+            height="50"
+          />
+        </a>
+        <p
+          data-en="School project. Reviews and scores are sample content."
+          data-tr="Okul projesi. İncelemeler ve puanlar örnek içeriktir."
+        >
+          School project. Reviews and scores are sample content.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

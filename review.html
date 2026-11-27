@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Write a review | GAMEPULSE · Vice City Edition</title>
+    <link rel="icon" href="assets/favicon.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <!-- ÜST MENÜ: bağlantılar gerçek HTML listesidir. Görünümü CSS yönetir. -->
+    <header class="site-header">
+      <nav class="container navigation" aria-label="Main navigation">
+        <a class="brand" href="index.html" aria-label="GAMEPULSE - Vice City Edition">
+          <img
+            class="brand-logo"
+            src="assets/neon-logo.svg"
+            alt="GAMEPULSE - Vice City Edition"
+            width="220"
+            height="50"
+          />
+        </a>
+        <ul class="nav-list">
+          <li><a href="index.html" data-en="Games" data-tr="Oyunlar">Games</a></li>
+          <li>
+            <a href="detail.html" data-en="Game details" data-tr="Oyun detayları">Game details</a>
+          </li>
+          <li>
+            <a href="review.html" aria-current="page" data-en="Write a review" data-tr="Yorum yaz">
+              Write a review
+            </a>
+          </li>
+          <li><a href="rankings.html" data-en="Rankings" data-tr="Puan sıralaması">Rankings</a></li>
+          <li><a href="detail.html?game=gta-vi">Grand Theft Auto VI</a></li>
+        </ul>
+        <div class="preferences">
+          <a class="button" href="review.html" data-en="Write a review" data-tr="Yorum yaz">
+            Write a review
+          </a>
+          <button id="theme" type="button" data-en="Light / Dark" data-tr="Açık / Koyu">
+            Light / Dark
+          </button>
+          <button type="button" id="language" aria-label="Change language / Dili değiştir">
+            TR
+          </button>
+        </div>
+      </nav>
+    </header>
+    <!-- ANA İÇERİK: JavaScript kapalı olsa da bu bölüm görünür. -->
+    <main class="container">
+      <header class="page-heading">
+        <h1 data-en="Write a review" data-tr="Yorum yaz">Write a review</h1>
+        <p
+          data-en="Your opinion matters. Reviews are saved in this browser."
+          data-tr="Görüşün önemli. Yorumlar bu tarayıcıda saklanır."
+        >
+          Your opinion matters. Reviews are saved in this browser.
+        </p>
+      </header>
+      <div class="detail-layout">
+        <!-- FORM ALANLARI: label ve for aynı id ile eşleşir. -->
+        <form id="review-form" class="panel">
+          <div class="field">
+            <label for="name" data-en="Your name" data-tr="Adın">Your name</label>
+            <input id="name" name="name" minlength="2" maxlength="50" required />
+          </div>
+          <div class="field">
+            <label for="game" data-en="Game" data-tr="Oyun">Game</label>
+            <select id="game" name="game">
+              <option value="gta-vi">Grand Theft Auto VI</option>
+              <option value="elden-ring">Elden Ring</option>
+              <option value="baldurs-gate-3">Baldur’s Gate 3</option>
+              <option value="red-dead-redemption-2">Red Dead Redemption 2</option>
+              <option value="cyberpunk-2077">Cyberpunk 2077</option>
+              <option value="god-of-war">God of War</option>
+              <option value="hollow-knight">Hollow Knight</option>
+              <option value="hades">Hades</option>
+              <option value="the-witcher-3">The Witcher 3</option>
+              <option value="sekiro">Sekiro: Shadows Die Twice</option>
+              <option value="stardew-valley">Stardew Valley</option>
+              <option value="forza-horizon-5">Forza Horizon 5</option>
+              <option value="doom-eternal">DOOM Eternal</option>
+              <option value="resident-evil-4">Resident Evil 4</option>
+              <option value="portal-2">Portal 2</option>
+              <option value="disco-elysium">Disco Elysium</option>
+              <option value="outer-wilds">Outer Wilds</option>
+              <option value="death-stranding">Death Stranding</option>
+              <option value="control">Control</option>
+              <option value="celeste">Celeste</option>
+              <option value="it-takes-two">It Takes Two</option>
+              <option value="age-of-empires-iv">Age of Empires IV</option>
+              <option value="no-mans-sky">No Man’s Sky</option>
+              <option value="terraria">Terraria</option>
+              <option value="stray">Stray</option>
+              <option value="doom-1993">DOOM (1993)</option>
+              <option value="half-life">Half-Life</option>
+              <option value="half-life-2">Half-Life 2</option>
+              <option value="counter-strike">Counter-Strike 1.6</option>
+              <option value="gta-vice-city">Grand Theft Auto: Vice City</option>
+              <option value="gta-san-andreas">Grand Theft Auto: San Andreas</option>
+              <option value="gta-iv">Grand Theft Auto IV</option>
+              <option value="gta-v">Grand Theft Auto V</option>
+              <option value="morrowind">The Elder Scrolls III: Morrowind</option>
+              <option value="skyrim">The Elder Scrolls V: Skyrim</option>
+              <option value="fallout-new-vegas">Fallout: New Vegas</option>
+              <option value="bioshock">BioShock</option>
+              <option value="age-of-empires-ii-de">Age of Empires II: Definitive Edition</option>
+              <option value="civilization-vi">Sid Meier’s Civilization VI</option>
+              <option value="euro-truck-simulator-2">Euro Truck Simulator 2</option>
+              <option value="the-sims-4">The Sims 4</option>
+              <option value="rocket-league">Rocket League</option>
+              <option value="tekken-8">TEKKEN 8</option>
+              <option value="street-fighter-6">Street Fighter 6</option>
+              <option value="ea-sports-fc-25">EA SPORTS FC 25</option>
+              <option value="black-myth-wukong">Black Myth: Wukong</option>
+              <option value="helldivers-2">HELLDIVERS 2</option>
+              <option value="silent-hill-2">SILENT HILL 2</option>
+              <option value="balatro">Balatro</option>
+              <option value="metaphor-refantazio">Metaphor: ReFantazio</option>
+              <option value="space-marine-2">Warhammer 40,000: Space Marine 2</option>
+              <option value="clair-obscur-expedition-33">Clair Obscur: Expedition 33</option>
+              <option value="kingdom-come-deliverance-ii">Kingdom Come: Deliverance II</option>
+              <option value="split-fiction">Split Fiction</option>
+              <option value="hades-ii">Hades II</option>
+            </select>
+          </div>
+          <fieldset>
+            <legend><span data-en="Your score" data-tr="Puanın">Your score</span></legend>
+            <div class="rating-list">
+              <label>
+                <input type="radio" name="rating" value="1" required />
+                <span>1</span>
+              </label>
+              <label>
+                <input type="radio" name="rating" value="2" required />
+                <span>2</span>
+              </label>
+              <label>
+                <input type="radio" name="rating" value="3" required />
+                <span>3</span>
+              </label>
+              <label>
+                <input type="radio" name="rating" value="4" required />
+                <span>4</span>
+              </label>
+              <label>
+                <input type="radio" name="rating" value="5" required />
+                <span>5</span>
+              </label>
+              <label>
+                <input type="radio" name="rating" value="6" required />
+                <span>6</span>
+              </label>
+              <label>
+                <input type="radio" name="rating" value="7" required />
+                <span>7</span>
+              </label>
+              <label>
+                <input type="radio" name="rating" value="8" required />
+                <span>8</span>
+              </label>
+              <label>
+                <input type="radio" name="rating" value="9" required />
+                <span>9</span>
+              </label>
+              <label>
+                <input type="radio" name="rating" value="10" required />
+                <span>10</span>
+              </label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="title" data-en="Review title" data-tr="Yorum başlığı">Review title</label>
+            <input id="title" name="title" minlength="3" maxlength="100" required />
+          </div>
+          <div class="field">
+            <label
+              for="comment"
+              data-en="Your review (at least 20 characters)"
+              data-tr="Yorumun (en az 20 karakter)"
+            >
+              Your review (at least 20 characters)
+            </label>
+            <textarea
+              id="comment"
+              name="comment"
+              minlength="20"
+              maxlength="2000"
+              rows="6"
+              required
+            ></textarea>
+          </div>
+          <label class="consent">
+            <input type="checkbox" name="consent" required />
+            <span
+              data-en="I agree to share this review."
+              data-tr="Yorumumu paylaşmayı kabul ediyorum."
+            >
+              I agree to share this review.
+            </span>
+          </label>
+          <button type="submit" class="button" data-en="Save review" data-tr="Yorumu kaydet">
+            Save review
+          </button>
+          <p id="form-message" role="status"></p>
+        </form>
+        <aside class="panel">
+          <h2 data-en="Review checklist" data-tr="Yorum kontrol listesi">Review checklist</h2>
+          <ul class="tips-list">
+            <li data-en="Describe your experience." data-tr="Deneyimini anlat.">
+              Describe your experience.
+            </li>
+            <li data-en="Explain your score." data-tr="Puanını açıkla.">Explain your score.</li>
+            <li data-en="Keep it respectful." data-tr="Saygılı bir dil kullan.">
+              Keep it respectful.
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </main>
+    <!-- ALT BİLGİ -->
+    <footer class="site-footer">
+      <div class="container">
+        <a class="brand" href="index.html" aria-label="GAMEPULSE - Vice City Edition">
+          <img
+            class="brand-logo"
+            src="assets/neon-logo.svg"
+            alt="GAMEPULSE - Vice City Edition"
+            width="220"
+            height="50"
+          />
+        </a>
+        <p
+          data-en="School project. Reviews and scores are sample content."
+          data-tr="Okul projesi. İncelemeler ve puanlar örnek içeriktir."
+        >
+          School project. Reviews and scores are sample content.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

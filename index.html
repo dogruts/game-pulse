@@ -1,0 +1,1803 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Game Library | GAMEPULSE · Vice City Edition</title>
+    <link rel="icon" href="assets/favicon.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <!-- ÜST MENÜ: bağlantılar gerçek HTML listesidir. Görünümü CSS yönetir. -->
+    <header class="site-header">
+      <nav class="container navigation" aria-label="Main navigation">
+        <a class="brand" href="index.html" aria-label="GAMEPULSE - Vice City Edition">
+          <img
+            class="brand-logo"
+            src="assets/neon-logo.svg"
+            alt="GAMEPULSE - Vice City Edition"
+            width="220"
+            height="50"
+          />
+        </a>
+        <ul class="nav-list">
+          <li>
+            <a href="index.html" aria-current="page" data-en="Games" data-tr="Oyunlar">Games</a>
+          </li>
+          <li>
+            <a href="detail.html" data-en="Game details" data-tr="Oyun detayları">Game details</a>
+          </li>
+          <li>
+            <a href="review.html" data-en="Write a review" data-tr="Yorum yaz">Write a review</a>
+          </li>
+          <li><a href="rankings.html" data-en="Rankings" data-tr="Puan sıralaması">Rankings</a></li>
+          <li><a href="detail.html?game=gta-vi">Grand Theft Auto VI</a></li>
+        </ul>
+        <div class="preferences">
+          <a class="button" href="review.html" data-en="Write a review" data-tr="Yorum yaz">
+            Write a review
+          </a>
+          <button id="theme" type="button" data-en="Light / Dark" data-tr="Açık / Koyu">
+            Light / Dark
+          </button>
+          <button type="button" id="language" aria-label="Change language / Dili değiştir">
+            TR
+          </button>
+        </div>
+      </nav>
+    </header>
+    <!-- ANA İÇERİK: JavaScript kapalı olsa da bu bölüm görünür. -->
+    <main class="container">
+      <div class="edition-strip">
+        <span>25.7617° N · 80.1918° W</span>
+        <span>VICE CITY EDITION / 01</span>
+      </div>
+      <section class="hero">
+        <img
+          class="hero-image"
+          src="https://www.rockstargames.com/VI/_next/static/media/poster_full.0az_iud2g3y4j.jpg?akim=1&amp;imdensity=1&amp;imwidth=3840"
+          data-local="assets/offline/gta-vi-official-1.jpg"
+          alt="Grand Theft Auto VI"
+          fetchpriority="high"
+        />
+        <div class="hero-content">
+          <p class="eyebrow" data-en="Out now · November 19, 2026" data-tr="Çıktı · 19 Kasım 2026">
+            Out now · November 19, 2026
+          </p>
+          <h1>Grand Theft Auto VI</h1>
+          <p
+            data-en="Released on November 19, 2026 for PS5 and Xbox Series X|S. Follow Jason and Lucia through a crime story set in Vice City and Leonida. This school-project review uses an illustrative score."
+            data-tr="19 Kasım 2026’da PS5 ve Xbox Series X|S için yayımlandı. Jason ve Lucia’nın Vice City ve Leonida’da geçen suç hikâyesini konu alıyor. Bu okul projesindeki inceleme puanı örnek bir değerdir."
+          >
+            Released on November 19, 2026 for PS5 and Xbox Series X|S. Follow Jason and Lucia
+            through a crime story set in Vice City and Leonida. This school-project review uses an
+            illustrative score.
+          </p>
+          <a
+            class="button"
+            href="detail.html?game=gta-vi"
+            data-en="Read review"
+            data-tr="İncelemeyi oku"
+          >
+            Read review
+          </a>
+          <span class="score">9.8 / 10</span>
+          <p data-en="Sample project score" data-tr="Örnek proje puanı">Sample project score</p>
+        </div>
+      </section>
+      <header class="page-heading">
+        <h1 data-en="Game library" data-tr="Oyun arşivi">Game library</h1>
+        <p
+          data-en="Classic and modern games in one place."
+          data-tr="Klasik ve modern oyunlar bir arada."
+        >
+          Classic and modern games in one place.
+        </p>
+      </header>
+      <form class="filters" id="filters" role="search">
+        <label for="search" data-en="Search games" data-tr="Oyun ara">Search games</label>
+        <input id="search" type="search" name="search" />
+        <label for="genre" data-en="Genre" data-tr="Tür">Genre</label>
+        <select id="genre" name="genre">
+          <option value="" data-en="All genres" data-tr="Tüm türler">All genres</option>
+          <option value="RPG" data-en="RPG" data-tr="RPG">RPG</option>
+          <option value="Aksiyon" data-en="Action" data-tr="Aksiyon">Action</option>
+          <option value="Bağımsız" data-en="Bağımsız" data-tr="Bağımsız">Bağımsız</option>
+          <option value="Simülasyon" data-en="Simulation" data-tr="Simülasyon">Simulation</option>
+          <option value="Yarış" data-en="Racing" data-tr="Yarış">Racing</option>
+          <option value="FPS" data-en="FPS" data-tr="FPS">FPS</option>
+          <option value="Korku" data-en="Horror" data-tr="Korku">Horror</option>
+          <option value="Bulmaca" data-en="Bulmaca" data-tr="Bulmaca">Bulmaca</option>
+          <option value="Macera" data-en="Adventure" data-tr="Macera">Adventure</option>
+          <option value="Strateji" data-en="Strategy" data-tr="Strateji">Strategy</option>
+          <option value="Spor" data-en="Sports" data-tr="Spor">Sports</option>
+          <option value="Dövüş" data-en="Fighting" data-tr="Dövüş">Fighting</option>
+        </select>
+        <label for="era" data-en="Era" data-tr="Dönem">Era</label>
+        <select id="era" name="era">
+          <option value="" data-en="All eras" data-tr="Tüm dönemler">All eras</option>
+          <option value="90" data-en="1990s" data-tr="1990’lar">1990s</option>
+          <option value="00" data-en="2000s" data-tr="2000’ler">2000s</option>
+          <option value="10" data-en="2010s" data-tr="2010’lar">2010s</option>
+          <option value="20" data-en="2020+" data-tr="2020 ve sonrası">2020+</option>
+          <option value="upcoming" data-en="Upcoming" data-tr="Yakında">Upcoming</option>
+        </select>
+      </form>
+      <p id="result-count" role="status"></p>
+      <!-- KART LİSTESİ: her article bir oyundur. -->
+      <div class="game-grid" id="game-list">
+        <article
+          class="game-card"
+          data-name="elden ring"
+          data-genre="RPG"
+          data-year="2022"
+          data-score="9.7"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=elden-ring">
+            <img
+              class=""
+              src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg"
+              data-local="assets/offline/30de94f5cb0fe29c3313.jpg"
+              alt="Elden Ring"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="RPG" data-tr="RPG">RPG</span>
+                / 2022
+              </p>
+              <h3>Elden Ring</h3>
+              <p>PC · PS5 · Xbox</p>
+              <div class="card-bottom">
+                <span class="score">9.7</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <article
+          class="game-card"
+          data-name="baldur’s gate 3"
+          data-genre="RPG"
+          data-year="2023"
+          data-score="9.8"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=baldurs-gate-3">
+            <img
+              class=""
+              src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1086940/header.jpg"
+              data-local="assets/offline/43e04aaa0d2d1983d679.jpg"
+              alt="Baldur’s Gate 3"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="RPG" data-tr="RPG">RPG</span>
+                / 2023
+              </p>
+              <h3>Baldur’s Gate 3</h3>
+              <p>PC · PS5 · Xbox</p>
+              <div class="card-bottom">
+                <span class="score">9.8</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <article
+          class="game-card"
+          data-name="red dead redemption 2"
+          data-genre="Aksiyon"
+          data-year="2018"
+          data-score="9.6"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=red-dead-redemption-2">
+            <img
+              class=""
+              src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg"
+              data-local="assets/offline/f5adc2eba5ee7a453d8d.jpg"
+              alt="Red Dead Redemption 2"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="Action" data-tr="Aksiyon">Action</span>
+                / 2018
+              </p>
+              <h3>Red Dead Redemption 2</h3>
+              <p>PC · PS4 · Xbox</p>
+              <div class="card-bottom">
+                <span class="score">9.6</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <article
+          class="game-card"
+          data-name="cyberpunk 2077"
+          data-genre="RPG"
+          data-year="2020"
+          data-score="8.9"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=cyberpunk-2077">
+            <img
+              class=""
+              src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1091500/header.jpg"
+              data-local="assets/offline/371791fa275d09220743.jpg"
+              alt="Cyberpunk 2077"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="RPG" data-tr="RPG">RPG</span>
+                / 2020
+              </p>
+              <h3>Cyberpunk 2077</h3>
+              <p>PC · PS5 · Xbox</p>
+              <div class="card-bottom">
+                <span class="score">8.9</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <article
+          class="game-card"
+          data-name="god of war"
+          data-genre="Aksiyon"
+          data-year="2018"
+          data-score="9.5"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=god-of-war">
+            <img
+              class=""
+              src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1593500/header.jpg"
+              data-local="assets/offline/80671b1183c65a37234c.jpg"
+              alt="God of War"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="Action" data-tr="Aksiyon">Action</span>
+                / 2018
+              </p>
+              <h3>God of War</h3>
+              <p>PC · PS4 · PS5</p>
+              <div class="card-bottom">
+                <span class="score">9.5</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <article
+          class="game-card"
+          data-name="hollow knight"
+          data-genre="Bağımsız"
+          data-year="2017"
+          data-score="9.3"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=hollow-knight">
+            <img
+              class=""
+              src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/367520/header.jpg"
+              data-local="assets/offline/5cf4fff5bf0db8f03b12.jpg"
+              alt="Hollow Knight"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="Bağımsız" data-tr="Bağımsız">Bağımsız</span>
+                / 2017
+              </p>
+              <h3>Hollow Knight</h3>
+              <p>PC · PS4 · Xbox · Switch</p>
+              <div class="card-bottom">
+                <span class="score">9.3</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <article
+          class="game-card"
+          data-name="hades"
+          data-genre="Bağımsız"
+          data-year="2020"
+          data-score="9.4"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=hades">
+            <img
+              class=""
+              src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1145360/header.jpg"
+              data-local="assets/offline/4d2e981af6227291a8cc.jpg"
+              alt="Hades"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="Bağımsız" data-tr="Bağımsız">Bağımsız</span>
+                / 2020
+              </p>
+              <h3>Hades</h3>
+              <p>PC · PS4 · Xbox · Switch</p>
+              <div class="card-bottom">
+                <span class="score">9.4</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <article
+          class="game-card"
+          data-name="the witcher 3"
+          data-genre="RPG"
+          data-year="2015"
+          data-score="9.5"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=the-witcher-3">
+            <img
+              class=""
+              src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/292030/header.jpg"
+              data-local="assets/offline/3666c5d27d982c16a8f3.jpg"
+              alt="The Witcher 3"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="RPG" data-tr="RPG">RPG</span>
+                / 2015
+              </p>
+              <h3>The Witcher 3</h3>
+              <p>PC · PS5 · Xbox · Switch</p>
+              <div class="card-bottom">
+                <span class="score">9.5</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <article
+          class="game-card"
+          data-name="sekiro: shadows die twice"
+          data-genre="Aksiyon"
+          data-year="2019"
+          data-score="9.2"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=sekiro">
+            <img
+              class=""
+              src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/814380/header.jpg"
+              data-local="assets/offline/0624ec02945766754199.jpg"
+              alt="Sekiro: Shadows Die Twice"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="Action" data-tr="Aksiyon">Action</span>
+                / 2019
+              </p>
+              <h3>Sekiro: Shadows Die Twice</h3>
+              <p>PC · PS4 · Xbox</p>
+              <div class="card-bottom">
+                <span class="score">9.2</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <article
+          class="game-card"
+          data-name="stardew valley"
+          data-genre="Simülasyon"
+          data-year="2016"
+          data-score="9.1"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=stardew-valley">
+            <img
+              class=""
+              src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/413150/header.jpg"
+              data-local="assets/offline/ad2c2db664e20c3a875c.jpg"
+              alt="Stardew Valley"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="Simulation" data-tr="Simülasyon">Simulation</span>
+                / 2016
+              </p>
+              <h3>Stardew Valley</h3>
+              <p>PC · PS4 · Xbox · Switch</p>
+              <div class="card-bottom">
+                <span class="score">9.1</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <article
+          class="game-card"
+          data-name="forza horizon 5"
+          data-genre="Yarış"
+          data-year="2021"
+          data-score="9"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=forza-horizon-5">
+            <img
+              class=""
+              src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1551360/header.jpg"
+              data-local="assets/offline/8b275a600a3e6d7eb8ae.jpg"
+              alt="Forza Horizon 5"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="Racing" data-tr="Yarış">Racing</span>
+                / 2021
+              </p>
+              <h3>Forza Horizon 5</h3>
+              <p>PC · Xbox</p>
+              <div class="card-bottom">
+                <span class="score">9.0</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <article
+          class="game-card"
+          data-name="doom eternal"
+          data-genre="FPS"
+          data-year="2020"
+          data-score="9.1"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=doom-eternal">
+            <img
+              class=""
+              src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/782330/header.jpg"
+              data-local="assets/offline/8e1acd221b0755ac5b0c.jpg"
+              alt="DOOM Eternal"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="FPS" data-tr="FPS">FPS</span>
+                / 2020
+              </p>
+              <h3>DOOM Eternal</h3>
+              <p>PC · PS4 · Xbox · Switch</p>
+              <div class="card-bottom">
+                <span class="score">9.1</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <article
+          class="game-card"
+          data-name="resident evil 4"
+          data-genre="Korku"
+          data-year="2023"
+          data-score="9.2"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=resident-evil-4">
+            <img
+              class=""
+              src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2050650/header.jpg"
+              data-local="assets/offline/9e6822275bb706da59b8.jpg"
+              alt="Resident Evil 4"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="Horror" data-tr="Korku">Horror</span>
+                / 2023
+              </p>
+              <h3>Resident Evil 4</h3>
+              <p>PC · PS5 · Xbox</p>
+              <div class="card-bottom">
+                <span class="score">9.2</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <article
+          class="game-card"
+          data-name="portal 2"
+          data-genre="Bulmaca"
+          data-year="2011"
+          data-score="9.4"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=portal-2">
+            <img
+              class=""
+              src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/620/header.jpg"
+              data-local="assets/offline/40567279961f5e730cf5.jpg"
+              alt="Portal 2"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="Bulmaca" data-tr="Bulmaca">Bulmaca</span>
+                / 2011
+              </p>
+              <h3>Portal 2</h3>
+              <p>PC · PS3 · Xbox</p>
+              <div class="card-bottom">
+                <span class="score">9.4</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <article
+          class="game-card"
+          data-name="disco elysium"
+          data-genre="RPG"
+          data-year="2019"
+          data-score="9.3"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=disco-elysium">
+            <img
+              class=""
+              src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/632470/header.jpg"
+              data-local="assets/offline/699cdb7c40cbd2854700.jpg"
+              alt="Disco Elysium"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="RPG" data-tr="RPG">RPG</span>
+                / 2019
+              </p>
+              <h3>Disco Elysium</h3>
+              <p>PC · PS5 · Xbox · Switch</p>
+              <div class="card-bottom">
+                <span class="score">9.3</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <article
+          class="game-card"
+          data-name="outer wilds"
+          data-genre="Macera"
+          data-year="2019"
+          data-score="9.4"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=outer-wilds">
+            <img
+              class=""
+              src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/753640/header.jpg"
+              data-local="assets/offline/294a6b47b3576948c64e.jpg"
+              alt="Outer Wilds"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="Adventure" data-tr="Macera">Adventure</span>
+                / 2019
+              </p>
+              <h3>Outer Wilds</h3>
+              <p>PC · PS4 · Xbox · Switch</p>
+              <div class="card-bottom">
+                <span class="score">9.4</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <article
+          class="game-card"
+          data-name="death stranding"
+          data-genre="Macera"
+          data-year="2019"
+          data-score="8.7"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=death-stranding">
+            <img
+              class=""
+              src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1850570/header.jpg"
+              data-local="assets/offline/fa5366066530d0429123.jpg"
+              alt="Death Stranding"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="Adventure" data-tr="Macera">Adventure</span>
+                / 2019
+              </p>
+              <h3>Death Stranding</h3>
+              <p>PC · PS5</p>
+              <div class="card-bottom">
+                <span class="score">8.7</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <article
+          class="game-card"
+          data-name="control"
+          data-genre="Aksiyon"
+          data-year="2019"
+          data-score="8.8"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=control">
+            <img
+              class=""
+              src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/870780/header.jpg"
+              data-local="assets/offline/ac7b9b4c7a47beba1089.jpg"
+              alt="Control"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="Action" data-tr="Aksiyon">Action</span>
+                / 2019
+              </p>
+              <h3>Control</h3>
+              <p>PC · PS5 · Xbox</p>
+              <div class="card-bottom">
+                <span class="score">8.8</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <article
+          class="game-card"
+          data-name="celeste"
+          data-genre="Bağımsız"
+          data-year="2018"
+          data-score="9.2"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=celeste">
+            <img
+              class=""
+              src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/504230/header.jpg"
+              data-local="assets/offline/7dd6f998df7d832b4840.jpg"
+              alt="Celeste"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="Bağımsız" data-tr="Bağımsız">Bağımsız</span>
+                / 2018
+              </p>
+              <h3>Celeste</h3>
+              <p>PC · PS4 · Xbox · Switch</p>
+              <div class="card-bottom">
+                <span class="score">9.2</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <article
+          class="game-card"
+          data-name="it takes two"
+          data-genre="Macera"
+          data-year="2021"
+          data-score="9"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=it-takes-two">
+            <img
+              class=""
+              src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1426210/header.jpg"
+              data-local="assets/offline/1c0c986bc3bd9da46127.jpg"
+              alt="It Takes Two"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="Adventure" data-tr="Macera">Adventure</span>
+                / 2021
+              </p>
+              <h3>It Takes Two</h3>
+              <p>PC · PS5 · Xbox · Switch</p>
+              <div class="card-bottom">
+                <span class="score">9.0</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <article
+          class="game-card"
+          data-name="age of empires iv"
+          data-genre="Strateji"
+          data-year="2021"
+          data-score="8.6"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=age-of-empires-iv">
+            <img
+              class=""
+              src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1466860/header.jpg"
+              data-local="assets/offline/8829d22d1799964f5560.jpg"
+              alt="Age of Empires IV"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="Strategy" data-tr="Strateji">Strategy</span>
+                / 2021
+              </p>
+              <h3>Age of Empires IV</h3>
+              <p>PC · Xbox</p>
+              <div class="card-bottom">
+                <span class="score">8.6</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <article
+          class="game-card"
+          data-name="no man’s sky"
+          data-genre="Macera"
+          data-year="2016"
+          data-score="8.5"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=no-mans-sky">
+            <img
+              class=""
+              src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/275850/header.jpg"
+              data-local="assets/offline/a8b279a7b835dd2d1de8.jpg"
+              alt="No Man’s Sky"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="Adventure" data-tr="Macera">Adventure</span>
+                / 2016
+              </p>
+              <h3>No Man’s Sky</h3>
+              <p>PC · PS5 · Xbox · Switch</p>
+              <div class="card-bottom">
+                <span class="score">8.5</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <article
+          class="game-card"
+          data-name="terraria"
+          data-genre="Bağımsız"
+          data-year="2011"
+          data-score="9"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=terraria">
+            <img
+              class=""
+              src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/105600/header.jpg"
+              data-local="assets/offline/55f3f9acaadd65bc1c86.jpg"
+              alt="Terraria"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="Bağımsız" data-tr="Bağımsız">Bağımsız</span>
+                / 2011
+              </p>
+              <h3>Terraria</h3>
+              <p>PC · PS4 · Xbox · Switch</p>
+              <div class="card-bottom">
+                <span class="score">9.0</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <article
+          class="game-card"
+          data-name="stray"
+          data-genre="Macera"
+          data-year="2022"
+          data-score="8.6"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=stray">
+            <img
+              class=""
+              src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1332010/header.jpg"
+              data-local="assets/offline/15ac22013f4c54edf248.jpg"
+              alt="Stray"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="Adventure" data-tr="Macera">Adventure</span>
+                / 2022
+              </p>
+              <h3>Stray</h3>
+              <p>PC · PS5 · Xbox · Switch</p>
+              <div class="card-bottom">
+                <span class="score">8.6</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <article
+          class="game-card"
+          data-name="doom (1993)"
+          data-genre="FPS"
+          data-year="1993"
+          data-score="9"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=doom-1993">
+            <img
+              class=""
+              src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2280/header.jpg"
+              data-local="assets/offline/bb0c09a174aad9803731.jpg"
+              alt="DOOM (1993)"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="FPS" data-tr="FPS">FPS</span>
+                / 1993
+              </p>
+              <h3>DOOM (1993)</h3>
+              <p>PC</p>
+              <div class="card-bottom">
+                <span class="score">9.0</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <article
+          class="game-card"
+          data-name="half-life"
+          data-genre="FPS"
+          data-year="1998"
+          data-score="9.3"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=half-life">
+            <img
+              class=""
+              src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/70/header.jpg"
+              data-local="assets/offline/bbabb8ad0d1c3982bc77.jpg"
+              alt="Half-Life"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="FPS" data-tr="FPS">FPS</span>
+                / 1998
+              </p>
+              <h3>Half-Life</h3>
+              <p>PC</p>
+              <div class="card-bottom">
+                <span class="score">9.3</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <article
+          class="game-card"
+          data-name="half-life 2"
+          data-genre="FPS"
+          data-year="2004"
+          data-score="9.6"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=half-life-2">
+            <img
+              class=""
+              src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/220/header.jpg"
+              data-local="assets/offline/007ac72f090ba5cf539e.jpg"
+              alt="Half-Life 2"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="FPS" data-tr="FPS">FPS</span>
+                / 2004
+              </p>
+              <h3>Half-Life 2</h3>
+              <p>PC</p>
+              <div class="card-bottom">
+                <span class="score">9.6</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <article
+          class="game-card"
+          data-name="counter-strike 1.6"
+          data-genre="FPS"
+          data-year="2000"
+          data-score="8.9"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=counter-strike">
+            <img
+              class=""
+              src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/10/header.jpg"
+              data-local="assets/offline/ec8480c8246d1ff86a07.jpg"
+              alt="Counter-Strike 1.6"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="FPS" data-tr="FPS">FPS</span>
+                / 2000
+              </p>
+              <h3>Counter-Strike 1.6</h3>
+              <p>PC</p>
+              <div class="card-bottom">
+                <span class="score">8.9</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <article
+          class="game-card"
+          data-name="grand theft auto: vice city"
+          data-genre="Aksiyon"
+          data-year="2002"
+          data-score="9.1"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=gta-vice-city">
+            <img
+              class=""
+              src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/12110/header.jpg"
+              data-local="assets/offline/3cfdc5a01f3ee119bdbe.jpg"
+              alt="Grand Theft Auto: Vice City"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="Action" data-tr="Aksiyon">Action</span>
+                / 2002
+              </p>
+              <h3>Grand Theft Auto: Vice City</h3>
+              <p>PC · PS2 · Xbox</p>
+              <div class="card-bottom">
+                <span class="score">9.1</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <article
+          class="game-card"
+          data-name="grand theft auto: san andreas"
+          data-genre="Aksiyon"
+          data-year="2004"
+          data-score="9.4"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=gta-san-andreas">
+            <img
+              class=""
+              src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/12120/header.jpg"
+              data-local="assets/offline/e3d50d9b889c2c0ab99f.jpg"
+              alt="Grand Theft Auto: San Andreas"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="Action" data-tr="Aksiyon">Action</span>
+                / 2004
+              </p>
+              <h3>Grand Theft Auto: San Andreas</h3>
+              <p>PC · PS2 · Xbox</p>
+              <div class="card-bottom">
+                <span class="score">9.4</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <article
+          class="game-card"
+          data-name="grand theft auto iv"
+          data-genre="Aksiyon"
+          data-year="2008"
+          data-score="9.2"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=gta-iv">
+            <img
+              class=""
+              src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/12210/header.jpg"
+              data-local="assets/offline/e4ca77f43bddbffdc832.jpg"
+              alt="Grand Theft Auto IV"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="Action" data-tr="Aksiyon">Action</span>
+                / 2008
+              </p>
+              <h3>Grand Theft Auto IV</h3>
+              <p>PC · PS3 · Xbox 360</p>
+              <div class="card-bottom">
+                <span class="score">9.2</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <article
+          class="game-card"
+          data-name="grand theft auto v"
+          data-genre="Aksiyon"
+          data-year="2013"
+          data-score="9.3"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=gta-v">
+            <img
+              class=""
+              src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/271590/header.jpg"
+              data-local="assets/offline/07ea8b060a9b0b9b0c3e.jpg"
+              alt="Grand Theft Auto V"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="Action" data-tr="Aksiyon">Action</span>
+                / 2013
+              </p>
+              <h3>Grand Theft Auto V</h3>
+              <p>PC · PS4 · PS5 · Xbox</p>
+              <div class="card-bottom">
+                <span class="score">9.3</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <article
+          class="game-card"
+          data-name="the elder scrolls iii: morrowind"
+          data-genre="RPG"
+          data-year="2002"
+          data-score="9"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=morrowind">
+            <img
+              class=""
+              src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/22320/header.jpg"
+              data-local="assets/offline/c62c6e3a2cc37f281099.jpg"
+              alt="The Elder Scrolls III: Morrowind"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="RPG" data-tr="RPG">RPG</span>
+                / 2002
+              </p>
+              <h3>The Elder Scrolls III: Morrowind</h3>
+              <p>PC · Xbox</p>
+              <div class="card-bottom">
+                <span class="score">9.0</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <article
+          class="game-card"
+          data-name="the elder scrolls v: skyrim"
+          data-genre="RPG"
+          data-year="2011"
+          data-score="9.1"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=skyrim">
+            <img
+              class=""
+              src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/72850/header.jpg"
+              data-local="assets/offline/ee4c43cbb914ffaa3a12.jpg"
+              alt="The Elder Scrolls V: Skyrim"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="RPG" data-tr="RPG">RPG</span>
+                / 2011
+              </p>
+              <h3>The Elder Scrolls V: Skyrim</h3>
+              <p>PC · PS3 · Xbox 360</p>
+              <div class="card-bottom">
+                <span class="score">9.1</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <article
+          class="game-card"
+          data-name="fallout: new vegas"
+          data-genre="RPG"
+          data-year="2010"
+          data-score="9.2"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=fallout-new-vegas">
+            <img
+              class=""
+              src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/22380/header.jpg"
+              data-local="assets/offline/b0f8a606702440d0893c.jpg"
+              alt="Fallout: New Vegas"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="RPG" data-tr="RPG">RPG</span>
+                / 2010
+              </p>
+              <h3>Fallout: New Vegas</h3>
+              <p>PC · PS3 · Xbox 360</p>
+              <div class="card-bottom">
+                <span class="score">9.2</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <article
+          class="game-card"
+          data-name="bioshock"
+          data-genre="FPS"
+          data-year="2007"
+          data-score="9.3"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=bioshock">
+            <img
+              class=""
+              src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/7670/header.jpg"
+              data-local="assets/offline/6473f12eec38660c1559.jpg"
+              alt="BioShock"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="FPS" data-tr="FPS">FPS</span>
+                / 2007
+              </p>
+              <h3>BioShock</h3>
+              <p>PC · PS3 · Xbox 360</p>
+              <div class="card-bottom">
+                <span class="score">9.3</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <article
+          class="game-card"
+          data-name="age of empires ii: definitive edition"
+          data-genre="Strateji"
+          data-year="2019"
+          data-score="9"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=age-of-empires-ii-de">
+            <img
+              class=""
+              src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/813780/header.jpg"
+              data-local="assets/offline/ccb30a22dfc8e77781b5.jpg"
+              alt="Age of Empires II: Definitive Edition"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="Strategy" data-tr="Strateji">Strategy</span>
+                / 2019
+              </p>
+              <h3>Age of Empires II: Definitive Edition</h3>
+              <p>PC · Xbox</p>
+              <div class="card-bottom">
+                <span class="score">9.0</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <article
+          class="game-card"
+          data-name="sid meier’s civilization vi"
+          data-genre="Strateji"
+          data-year="2016"
+          data-score="8.9"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=civilization-vi">
+            <img
+              class=""
+              src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/289070/header.jpg"
+              data-local="assets/offline/7290940d2cec413e09d5.jpg"
+              alt="Sid Meier’s Civilization VI"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="Strategy" data-tr="Strateji">Strategy</span>
+                / 2016
+              </p>
+              <h3>Sid Meier’s Civilization VI</h3>
+              <p>PC · PS4 · Xbox · Switch</p>
+              <div class="card-bottom">
+                <span class="score">8.9</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <article
+          class="game-card"
+          data-name="euro truck simulator 2"
+          data-genre="Simülasyon"
+          data-year="2012"
+          data-score="8.7"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=euro-truck-simulator-2">
+            <img
+              class=""
+              src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/227300/header.jpg"
+              data-local="assets/offline/ca76ba6e4b5059c68be4.jpg"
+              alt="Euro Truck Simulator 2"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="Simulation" data-tr="Simülasyon">Simulation</span>
+                / 2012
+              </p>
+              <h3>Euro Truck Simulator 2</h3>
+              <p>PC</p>
+              <div class="card-bottom">
+                <span class="score">8.7</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <article
+          class="game-card"
+          data-name="the sims 4"
+          data-genre="Simülasyon"
+          data-year="2014"
+          data-score="8.2"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=the-sims-4">
+            <img
+              class=""
+              src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1222670/header.jpg"
+              data-local="assets/offline/253cfac85ffc8b87ed7e.jpg"
+              alt="The Sims 4"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="Simulation" data-tr="Simülasyon">Simulation</span>
+                / 2014
+              </p>
+              <h3>The Sims 4</h3>
+              <p>PC · PS4 · Xbox</p>
+              <div class="card-bottom">
+                <span class="score">8.2</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <article
+          class="game-card"
+          data-name="rocket league"
+          data-genre="Spor"
+          data-year="2015"
+          data-score="8.9"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=rocket-league">
+            <img
+              class=""
+              src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/252950/header.jpg"
+              data-local="assets/offline/4e5e106cc2494875bdcd.jpg"
+              alt="Rocket League"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="Sports" data-tr="Spor">Sports</span>
+                / 2015
+              </p>
+              <h3>Rocket League</h3>
+              <p>PC · PS4 · Xbox · Switch</p>
+              <div class="card-bottom">
+                <span class="score">8.9</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <article
+          class="game-card"
+          data-name="tekken 8"
+          data-genre="Dövüş"
+          data-year="2024"
+          data-score="9"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=tekken-8">
+            <img
+              class=""
+              src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1778820/header.jpg"
+              data-local="assets/offline/dba4189a94e1eda8ea92.jpg"
+              alt="TEKKEN 8"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="Fighting" data-tr="Dövüş">Fighting</span>
+                / 2024
+              </p>
+              <h3>TEKKEN 8</h3>
+              <p>PC · PS5 · Xbox Series X|S</p>
+              <div class="card-bottom">
+                <span class="score">9.0</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <article
+          class="game-card"
+          data-name="street fighter 6"
+          data-genre="Dövüş"
+          data-year="2023"
+          data-score="9.1"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=street-fighter-6">
+            <img
+              class=""
+              src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1364780/header.jpg"
+              data-local="assets/offline/7601c5fed5d945ec7324.jpg"
+              alt="Street Fighter 6"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="Fighting" data-tr="Dövüş">Fighting</span>
+                / 2023
+              </p>
+              <h3>Street Fighter 6</h3>
+              <p>PC · PS4 · PS5 · Xbox Series X|S</p>
+              <div class="card-bottom">
+                <span class="score">9.1</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <article
+          class="game-card"
+          data-name="ea sports fc 25"
+          data-genre="Spor"
+          data-year="2024"
+          data-score="8"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=ea-sports-fc-25">
+            <img
+              class=""
+              src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2669320/header.jpg"
+              data-local="assets/offline/e29270e8e48020256be9.jpg"
+              alt="EA SPORTS FC 25"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="Sports" data-tr="Spor">Sports</span>
+                / 2024
+              </p>
+              <h3>EA SPORTS FC 25</h3>
+              <p>PC · PS5 · Xbox · Switch</p>
+              <div class="card-bottom">
+                <span class="score">8.0</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <article
+          class="game-card"
+          data-name="black myth: wukong"
+          data-genre="Aksiyon"
+          data-year="2024"
+          data-score="9"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=black-myth-wukong">
+            <img
+              class=""
+              src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2358720/header.jpg"
+              data-local="assets/offline/3b5064868562d2c92423.jpg"
+              alt="Black Myth: Wukong"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="Action" data-tr="Aksiyon">Action</span>
+                / 2024
+              </p>
+              <h3>Black Myth: Wukong</h3>
+              <p>PC · PS5</p>
+              <div class="card-bottom">
+                <span class="score">9.0</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <article
+          class="game-card"
+          data-name="helldivers 2"
+          data-genre="Aksiyon"
+          data-year="2024"
+          data-score="8.8"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=helldivers-2">
+            <img
+              class=""
+              src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/553850/header.jpg"
+              data-local="assets/offline/34d3e13dd5abe2fbd1b9.jpg"
+              alt="HELLDIVERS 2"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="Action" data-tr="Aksiyon">Action</span>
+                / 2024
+              </p>
+              <h3>HELLDIVERS 2</h3>
+              <p>PC · PS5</p>
+              <div class="card-bottom">
+                <span class="score">8.8</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <article
+          class="game-card"
+          data-name="silent hill 2"
+          data-genre="Korku"
+          data-year="2024"
+          data-score="9"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=silent-hill-2">
+            <img
+              class=""
+              src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2124490/header.jpg"
+              data-local="assets/offline/4b4a35fa947c5d99b2ae.jpg"
+              alt="SILENT HILL 2"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="Horror" data-tr="Korku">Horror</span>
+                / 2024
+              </p>
+              <h3>SILENT HILL 2</h3>
+              <p>PC · PS5</p>
+              <div class="card-bottom">
+                <span class="score">9.0</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <article
+          class="game-card"
+          data-name="balatro"
+          data-genre="Bağımsız"
+          data-year="2024"
+          data-score="9.1"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=balatro">
+            <img
+              class=""
+              src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2379780/header.jpg"
+              data-local="assets/offline/d778a2155fbbcabfe49e.jpg"
+              alt="Balatro"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="Bağımsız" data-tr="Bağımsız">Bağımsız</span>
+                / 2024
+              </p>
+              <h3>Balatro</h3>
+              <p>PC · PS5 · Xbox · Switch</p>
+              <div class="card-bottom">
+                <span class="score">9.1</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <article
+          class="game-card"
+          data-name="metaphor: refantazio"
+          data-genre="RPG"
+          data-year="2024"
+          data-score="9.2"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=metaphor-refantazio">
+            <img
+              class=""
+              src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2679460/header.jpg"
+              data-local="assets/offline/eb460f7e7bd2926a27a1.jpg"
+              alt="Metaphor: ReFantazio"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="RPG" data-tr="RPG">RPG</span>
+                / 2024
+              </p>
+              <h3>Metaphor: ReFantazio</h3>
+              <p>PC · PS4 · PS5 · Xbox Series X|S</p>
+              <div class="card-bottom">
+                <span class="score">9.2</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <article
+          class="game-card"
+          data-name="warhammer 40,000: space marine 2"
+          data-genre="Aksiyon"
+          data-year="2024"
+          data-score="8.7"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=space-marine-2">
+            <img
+              class=""
+              src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2183900/header.jpg"
+              data-local="assets/offline/67ba4aebfb3cb0dd10a6.jpg"
+              alt="Warhammer 40,000: Space Marine 2"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="Action" data-tr="Aksiyon">Action</span>
+                / 2024
+              </p>
+              <h3>Warhammer 40,000: Space Marine 2</h3>
+              <p>PC · PS5 · Xbox Series X|S</p>
+              <div class="card-bottom">
+                <span class="score">8.7</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <article
+          class="game-card"
+          data-name="clair obscur: expedition 33"
+          data-genre="RPG"
+          data-year="2025"
+          data-score="9.4"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=clair-obscur-expedition-33">
+            <img
+              class=""
+              src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1903340/header.jpg"
+              data-local="assets/offline/9bf1c523654dd7ac9e5e.jpg"
+              alt="Clair Obscur: Expedition 33"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="RPG" data-tr="RPG">RPG</span>
+                / 2025
+              </p>
+              <h3>Clair Obscur: Expedition 33</h3>
+              <p>PC · PS5 · Xbox Series X|S</p>
+              <div class="card-bottom">
+                <span class="score">9.4</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <article
+          class="game-card"
+          data-name="kingdom come: deliverance ii"
+          data-genre="RPG"
+          data-year="2025"
+          data-score="9.1"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=kingdom-come-deliverance-ii">
+            <img
+              class=""
+              src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1771300/header.jpg"
+              data-local="assets/offline/01b989a849bffeda2a63.jpg"
+              alt="Kingdom Come: Deliverance II"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="RPG" data-tr="RPG">RPG</span>
+                / 2025
+              </p>
+              <h3>Kingdom Come: Deliverance II</h3>
+              <p>PC · PS5 · Xbox Series X|S</p>
+              <div class="card-bottom">
+                <span class="score">9.1</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <article
+          class="game-card"
+          data-name="split fiction"
+          data-genre="Macera"
+          data-year="2025"
+          data-score="9.3"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=split-fiction">
+            <img
+              class=""
+              src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2001120/header.jpg"
+              data-local="assets/offline/63bf27132ebf3d3fbb97.jpg"
+              alt="Split Fiction"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="Adventure" data-tr="Macera">Adventure</span>
+                / 2025
+              </p>
+              <h3>Split Fiction</h3>
+              <p>PC · PS5 · Xbox Series X|S</p>
+              <div class="card-bottom">
+                <span class="score">9.3</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <article
+          class="game-card"
+          data-name="hades ii"
+          data-genre="Bağımsız"
+          data-year="2025"
+          data-score="9.3"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=hades-ii">
+            <img
+              class=""
+              src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1145350/header.jpg"
+              data-local="assets/offline/bde8ec1207af90d9f6a2.jpg"
+              alt="Hades II"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="Bağımsız" data-tr="Bağımsız">Bağımsız</span>
+                / 2025
+              </p>
+              <h3>Hades II</h3>
+              <p>PC · Switch</p>
+              <div class="card-bottom">
+                <span class="score">9.3</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <article
+          class="game-card"
+          data-name="grand theft auto vi"
+          data-genre="Aksiyon"
+          data-year="2026"
+          data-score="9.8"
+          data-upcoming="false"
+        >
+          <a href="detail.html?game=gta-vi">
+            <img
+              src="https://www.rockstargames.com/VI/_next/static/media/poster_full.0az_iud2g3y4j.jpg?akim=1&amp;imdensity=1&amp;imwidth=3840"
+              data-local="assets/offline/gta-vi-official-1.jpg"
+              alt="Grand Theft Auto VI"
+              loading="lazy"
+            />
+            <div class="card-content">
+              <p class="meta">
+                <span data-en="Action" data-tr="Aksiyon">Action</span>
+                / 2026
+              </p>
+              <h3>Grand Theft Auto VI</h3>
+              <p>PS5 · Xbox Series X|S</p>
+              <div class="card-bottom">
+                <span class="score">9.8</span>
+                <span data-en="Read review" data-tr="İncelemeyi oku">Read review</span>
+              </div>
+            </div>
+          </a>
+        </article>
+      </div>
+      <p id="empty" hidden data-en="No games found." data-tr="Oyun bulunamadı.">No games found.</p>
+    </main>
+    <!-- ALT BİLGİ -->
+    <footer class="site-footer">
+      <div class="container">
+        <a class="brand" href="index.html" aria-label="GAMEPULSE - Vice City Edition">
+          <img
+            class="brand-logo"
+            src="assets/neon-logo.svg"
+            alt="GAMEPULSE - Vice City Edition"
+            width="220"
+            height="50"
+          />
+        </a>
+        <p
+          data-en="School project. Reviews and scores are sample content."
+          data-tr="Okul projesi. İncelemeler ve puanlar örnek içeriktir."
+        >
+          School project. Reviews and scores are sample content.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
