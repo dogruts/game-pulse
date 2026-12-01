@@ -109,13 +109,6 @@
           <section>
             <h2 data-en="Image gallery" data-tr="Görsel galerisi">Image gallery</h2>
             <div id="game-gallery" class="gallery"></div>
-            <!-- ŞABLON: her fotoğraf için JavaScript bu bağlantıyı kopyalar. -->
-            <template id="gallery-template">
-              <a class="gallery-item">
-                <img alt="" loading="lazy" />
-                <span></span>
-              </a>
-            </template>
           </section>
           <section id="player-reviews">
             <h2 data-en="Player reviews" data-tr="Oyuncu yorumları">Player reviews</h2>
@@ -145,12 +138,7 @@
       </div>
       <dialog id="lightbox">
         <button id="close-gallery" type="button" aria-label="Close / Kapat">×</button>
-        <img id="large-image" alt="" />
-        <div class="lightbox-controls">
-          <button id="previous" type="button" aria-label="Previous / Önceki">←</button>
-          <span id="gallery-count" role="status"></span>
-          <button id="next" type="button" aria-label="Next / Sonraki">→</button>
-        </div>
+        <img id="large-image" src="assets/fallback.svg" alt="" />
       </dialog>
     </main>
     <!-- ALT BİLGİ -->
