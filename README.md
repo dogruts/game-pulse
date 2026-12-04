@@ -4,4 +4,4 @@
 * Tekin Şerif Doğru - 2024555030
 * Emir Ali Güvercin - 2024555047
 * Abdullah Çiçek - 2024555025
-* Yağmur Polat -
+* Yağmur Polat - 2023556067
